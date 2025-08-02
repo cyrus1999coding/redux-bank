@@ -48,6 +48,8 @@ export function deposit(amount, currency) {
     return {type: "account/deposit", payload: amount}
   }
 
+  // middleware in our code is nothing special so the only thing that changes is that here in this action creator we will not return the action immediately but instead return a function
+  return function () {}
 }
 
 export function withdraw(amount) {
