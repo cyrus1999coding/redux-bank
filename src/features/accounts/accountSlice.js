@@ -58,7 +58,7 @@ export function deposit(amount, currency) {
 
   // Async thunk to fetch conversion and then dispatch deposit
   return async function (dispatch, getState) {
-    dispatch({type: "account/convertingCurrency", payload: amount});
+    dispatch({type: "account/convertingCurrency");
     // 👆📌 : we can dispatch actions as we please right here in this middleware so we don't have to limit ourselves to only doing that in the end
 
     const res = await fetch(
