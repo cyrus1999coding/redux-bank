@@ -7,7 +7,7 @@ function AccountOperations() {
   const [loanPurpose, setLoanPurpose] = useState("");
   const [currency, setCurrency] = useState("USD");
   const dispatch = useDispatch();
-  const account = useSelector((state) => state.account);
+  const {loan : currentLoan, loanPurpose:currentLoan } = useSelector((store) => store.account);
   console.log(account);
   function handleDeposit() {
   }
