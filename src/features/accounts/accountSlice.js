@@ -44,7 +44,10 @@ export default function accountReducer(state = initialStateAccount, action) {
 
 // 👇 All this function do is basically return an Action
 export function deposit(amount, currency) {
-  return {type: "account/deposit", payload: amount}
+  if (currency === "USD") {
+    return {type: "account/deposit", payload: amount}
+  }
+
 }
 
 export function withdraw(amount) {
