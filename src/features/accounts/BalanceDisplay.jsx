@@ -1,3 +1,6 @@
+import { connect } from "react-redux";
+
+// 💵 Format number as USD currency
 function formatCurrency(value) {
   return new Intl.NumberFormat("en", {
     style: "currency",
@@ -5,8 +8,17 @@ function formatCurrency(value) {
   }).format(value);
 }
 
-function BalanceDisplay() {
-  return <div className="balance">{formatCurrency(123456)}</div>;
+// 🧾 Old way using connect() to get balance from Redux store
+function BalanceDisplay({ balance }) {
+  return <div className="balance">{formatCurrency(balance)}</div>; // ✅ use balance prop here
 }
 
-export default BalanceDisplay;
+// 🔌 map Redux state to component prop
+function mapStateToProps(state) {
+  return {
+    balance: state.account.balance, // 👈 define prop name here
+  };
+}
+
+// 🔗 connect mapStateToProps to component
+export default connect(mapStateToProps)(BalanceDisplay);
