@@ -5,6 +5,7 @@ const initialStateAccount = {
   balance: 0,
   loan: 0,
   loanPurpose: "",
+  isLoading: false,
 };
 
 export default function accountReducer(state = initialStateAccount, action) {
@@ -13,6 +14,7 @@ export default function accountReducer(state = initialStateAccount, action) {
       return {
         ...state,
         balance: state.balance + action.payload,
+        isLoading: false,
       };
 
     case "account/withdraw":
@@ -37,7 +39,11 @@ export default function accountReducer(state = initialStateAccount, action) {
         loanPurpose: "",
         balance: state.balance - state.loan,
       };
-
+    case "account/convertingCurrency":
+      return {
+        ...state,
+        isLoading: true,
+      };
     default:
       // In Redux, we return the current state by default (don't throw errors).
       return state;
@@ -47,11 +53,14 @@ export default function accountReducer(state = initialStateAccount, action) {
 // Action creator — returns an action or a thunk (for async logic)
 export function deposit(amount, currency) {
   if (currency === "USD") {
-    return { type: "account/deposit", payload: amount };
+    return {type: "account/deposit", payload: amount};
   }
 
   // Async thunk to fetch conversion and then dispatch deposit
   return async function (dispatch, getState) {
+    dispatch({type: "account/convertingCurrency", payload: amount});
+    // 👆📌 : we can dispatch actions as we please right here in this middleware so we don't have to limit ourselves to only doing that in the end
+
     const res = await fetch(
       `https://api.frankfurter.app/latest?amount=${amount}&from=${currency}&to=USD`
     );
@@ -70,16 +79,16 @@ export function deposit(amount, currency) {
 
 // Simple synchronous action creators
 export function withdraw(amount) {
-  return { type: "account/withdraw", payload: amount };
+  return {type: "account/withdraw", payload: amount};
 }
 
 export function requestLoan(amount, purpose) {
   return {
     type: "account/requestLoan",
-    payload: { amount, purpose },
+    payload: {amount, purpose},
   };
 }
 
 export function payLoan() {
-  return { type: "account/payLoan" };
+  return {type: "account/payLoan"};
 }
