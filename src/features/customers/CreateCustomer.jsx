@@ -1,10 +1,17 @@
-import { useState } from "react";
+import {useState} from "react";
+import {useDispatch} from "react-redux";
+import {createCustomer} from "./customerSlice.js";
 
 function Customer() {
   const [fullName, setFullName] = useState("");
   const [nationalId, setNationalId] = useState("");
+  const dispatch = useDispatch();
 
-  function handleClick() {}
+  function handleClick() {
+    if (!nationalId || !fullName) return;
+
+    dispatch(createCustomer(fullName, nationalId));
+  }
 
   return (
     <div>
