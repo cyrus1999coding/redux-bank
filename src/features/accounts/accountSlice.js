@@ -8,6 +8,7 @@ const initialStateAccount = {
   isLoading: false,
 };
 
+// Reducer
 export default function accountReducer(state = initialStateAccount, action) {
   switch (action.type) {
     case "account/deposit":
@@ -39,56 +40,49 @@ export default function accountReducer(state = initialStateAccount, action) {
         loanPurpose: "",
         balance: state.balance - state.loan,
       };
+
     case "account/convertingCurrency":
       return {
         ...state,
         isLoading: true,
       };
+
     default:
-      // In Redux, we return the current state by default (don't throw errors).
       return state;
   }
 }
 
-// Action creator — returns an action or a thunk (for async logic)
+// Action Creators
+
 export function deposit(amount, currency) {
   if (currency === "USD") {
-    return {type: "account/deposit", payload: amount};
+    return { type: "account/deposit", payload: amount };
   }
 
-  // Async thunk to fetch conversion and then dispatch deposit
   return async function (dispatch, getState) {
-    dispatch({type: "account/convertingCurrency");
-    // 👆📌 : we can dispatch actions as we please right here in this middleware so we don't have to limit ourselves to only doing that in the end
+    dispatch({ type: "account/convertingCurrency" });
 
     const res = await fetch(
       `https://api.frankfurter.app/latest?amount=${amount}&from=${currency}&to=USD`
     );
     const data = await res.json();
-    const converted = data.rate.USD;
+    const converted = data.rates.USD;
 
-    //now we'll return our action basically what we had before :
-    dispatch({type: 'account/deposit', payload: converted})
-    // 👆 📌 : so with this, we did now in fact delay the creation of the action to the future so basically to the point after this fetch request here has successfully retrieved the data so only after all of this fetching is done we actually dispatch
-
-    // Optionally dispatch the result
-    // const converted = data.rates.USD;
-    // dispatch({ type: "account/deposit", payload: converted });
+    dispatch({ type: "account/deposit", payload: converted });
   };
 }
 
-// Simple synchronous action creators
 export function withdraw(amount) {
-  return {type: "account/withdraw", payload: amount};
+  return { type: "account/withdraw", payload: amount };
 }
 
 export function requestLoan(amount, purpose) {
   return {
     type: "account/requestLoan",
-    payload: {amount, purpose},
+    payload: { amount, purpose },
   };
 }
 
 export function payLoan() {
-  return {type: "account/payLoan"};
+  return { type: "account/payLoan" };
 }

@@ -22,7 +22,6 @@ function AccountOperations() {
 
   function handleDeposit() {
     if (!depositAmount) return;
-    // 👇 here when we dispatch and call the deposit action creator instead of ending up with the event object right here, we'll end up with a function so basically we'll dispatch a function and so when Redux sees that, it will know that function is the thunk and so it will then execute that function and immediately dispatch the action to the store
     dispatch(deposit(depositAmount, currency));
     setDepositAmount("");
     setCurrency("")
