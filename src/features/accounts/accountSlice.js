@@ -1,15 +1,58 @@
-// This slice manages everything related to the account state.
-// In Redux, we often co-locate the reducer, action creators, and initial state in one file.
+import {createSlice} from "@reduxjs/toolkit";
 
-const initialStateAccount = {
+// gives us 3 benefit :
+/*
+ 1. automatically create action creators from our reducers .
+ 2. making write this reducers a lot easier because we no longer need that switch statement
+ and also the default case is automatically handled .
+ 3. we can now Actually Mutate our state inside the reducers .
+ *Remember behind the scenes library named Emmer which actually convert our logic back to
+ Immutable Logic .
+*/
+const initialState = {
   balance: 0,
   loan: 0,
   loanPurpose: "",
   isLoading: false,
 };
 
+const accountSlice = createSlice({
+  name: "account",
+  initialState,
+  reducers: {
+    deposit: (state, action) => {
+      state.balance += action.payload;
+    },
+    withdraw: (state, action) => {
+      state.balance -= action.payload;
+    },
+    requestLoan: {
+      prepare(amount, purpose) {
+        return {
+          payload: { amount, purpose },
+        };
+      },
+      reducer: (state, action) => {
+        if (state.loan > 0) return;
+        state.loan = action.payload.amount;
+        state.loanPurpose = action.payload.purpose;
+        state.balance += action.payload.amount;
+      },
+    },
+    payLoan: (state) => {
+      state.balance -= state.loan;  // subtract loan first
+      state.loan = 0;
+      state.loanPurpose = "";
+    },
+  },
+});
+
+console.log(accountSlice)
+
+/*
+
 // Reducer
-export default function accountReducer(state = initialStateAccount, action) {
+export default function accountReducer(state = initialState, action) {
   switch (action.type) {
     case "account/deposit":
       return {
@@ -86,3 +129,7 @@ export function requestLoan(amount, purpose) {
 export function payLoan() {
   return { type: "account/payLoan" };
 }
+*/
+
+export const {deposit, withdraw, requestLoan, payLoan} = accountSlice.actions;
+export default accountSlice.reducer;
