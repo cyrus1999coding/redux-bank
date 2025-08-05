@@ -56,7 +56,7 @@ export function deposit(amount, currency) {
     return { type: "account/deposit", payload: amount };
   }
 
-  return async function (dispatch, getState) {
+  return async function (dispatch) {
     dispatch({ type: "account/convertingCurrency" });
 
     const res = await fetch(

@@ -1,13 +1,16 @@
 import {configureStore} from "@reduxjs/toolkit";
 
 import accountReducer from "./features/accounts/accountSlice.js";
-import customerReducer from "./features/customers/customerSlice.js";
+import { configureStore } from '@reduxjs/toolkit';
+import accountReducer from './accountSlice';
+import customerReducer from './customerSlice';
 
 const store = configureStore({
-  reducers: {
+  reducer: {
     accounts: accountReducer,
     customers: customerReducer,
   }
-})
+});
+
 
 export default store;
